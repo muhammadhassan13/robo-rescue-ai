@@ -1,0 +1,220 @@
+{
+ "search": [
+  {
+   "method": "BFS",
+   "cost": 32,
+   "moves": 16,
+   "expanded": 738
+  },
+  {
+   "method": "DFS",
+   "cost": 63,
+   "moves": 26,
+   "expanded": 557
+  },
+  {
+   "method": "UCS",
+   "cost": 32,
+   "moves": 16,
+   "expanded": 655
+  },
+  {
+   "method": "Greedy",
+   "cost": 32,
+   "moves": 16,
+   "expanded": 17
+  },
+  {
+   "method": "A*",
+   "cost": 32,
+   "moves": 16,
+   "expanded": 47
+  }
+ ],
+ "mdp": {
+  "name": "MDP Value Iteration",
+  "algorithm": "Value iteration over (cell, energy) states, using slip probabilities. Running empty is heavily penalised. Sweeps: 28.",
+  "solved": true,
+  "reason": "Reached the goal.",
+  "energy_used": 32,
+  "states": 2835,
+  "steps": [
+   {
+    "pos": [
+     0,
+     1
+    ],
+    "action": "RIGHT",
+    "slipped": false,
+    "energy": 32,
+    "recharged": false,
+    "explanation": "MDP picked RIGHT (lowest expected cost; UP 34.0, RIGHT 32.0, DOWN 32.0, LEFT 34.0). Estimated success chance: 100%. Moved to [0, 1] (empty), spending 2."
+   },
+   {
+    "pos": [
+     0,
+     2
+    ],
+    "action": "RIGHT",
+    "slipped": false,
+    "energy": 30,
+    "recharged": false,
+    "explanation": "MDP picked RIGHT (lowest expected cost; UP 32.0, RIGHT 30.0, DOWN 30.0, LEFT 50.0). Estimated success chance: 100%. Moved to [0, 2] (empty), spending 2."
+   },
+   {
+    "pos": [
+     0,
+     3
+    ],
+    "action": "RIGHT",
+    "slipped": false,
+    "energy": 28,
+    "recharged": false,
+    "explanation": "MDP picked RIGHT (lowest expected cost; UP 30.0, RIGHT 28.0, DOWN 28.0, LEFT 48.0). Estimated success chance: 100%. Moved to [0, 3] (empty), spending 2."
+   },
+   {
+    "pos": [
+     0,
+     4
+    ],
+    "action": "RIGHT",
+    "slipped": false,
+    "energy": 26,
+    "recharged": false,
+    "explanation": "MDP picked RIGHT (lowest expected cost; UP 28.0, RIGHT 26.0, DOWN 26.0, LEFT 46.0). Estimated success chance: 100%. Moved to [0, 4] (empty), spending 2."
+   },
+   {
+    "pos": [
+     0,
+     5
+    ],
+    "action": "RIGHT",
+    "slipped": false,
+    "energy": 24,
+    "recharged": false,
+    "explanation": "MDP picked RIGHT (lowest expected cost; UP 26.0, RIGHT 24.0, DOWN 24.0, LEFT 48.0). Estimated success chance: 100%. Moved to [0, 5] (empty), spending 2."
+   },
+   {
+    "pos": [
+     0,
+     6
+    ],
+    "action": "RIGHT",
+    "slipped": false,
+    "energy": 22,
+    "recharged": false,
+    "explanation": "MDP picked RIGHT (lowest expected cost; UP 24.0, RIGHT 22.0, DOWN 22.0, LEFT 50.0). Estimated success chance: 100%. Moved to [0, 6] (empty), spending 2."
+   },
+   {
+    "pos": [
+     0,
+     7
+    ],
+    "action": "RIGHT",
+    "slipped": false,
+    "energy": 20,
+    "recharged": false,
+    "explanation": "MDP picked RIGHT (lowest expected cost; UP 22.0, RIGHT 20.0, DOWN 20.0, LEFT 1015.0). Estimated success chance: 100%. Moved to [0, 7] (empty), spending 2."
+   },
+   {
+    "pos": [
+     1,
+     7
+    ],
+    "action": "DOWN",
+    "slipped": false,
+    "energy": 18,
+    "recharged": false,
+    "explanation": "MDP picked DOWN (lowest expected cost; UP 20.0, RIGHT 1016.0, DOWN 18.0, LEFT 1014.0). Estimated success chance: 100%. Moved to [1, 7] (empty), spending 2."
+   },
+   {
+    "pos": [
+     2,
+     7
+    ],
+    "action": "DOWN",
+    "slipped": false,
+    "energy": 16,
+    "recharged": false,
+    "explanation": "MDP picked DOWN (lowest expected cost; UP 1014.0, RIGHT 18.0, DOWN 16.0, LEFT 1012.0). Estimated success chance: 100%. Moved to [2, 7] (empty), spending 2."
+   },
+   {
+    "pos": [
+     2,
+     8
+    ],
+    "action": "RIGHT",
+    "slipped": false,
+    "energy": 14,
+    "recharged": false,
+    "explanation": "MDP picked RIGHT (lowest expected cost; UP 1012.0, RIGHT 14.0, DOWN 16.0, LEFT 1010.0). Estimated success chance: 100%. Moved to [2, 8] (empty), spending 2."
+   },
+   {
+    "pos": [
+     3,
+     8
+    ],
+    "action": "DOWN",
+    "slipped": false,
+    "energy": 12,
+    "recharged": false,
+    "explanation": "MDP picked DOWN (lowest expected cost; UP 14.0, RIGHT 14.0, DOWN 12.0, LEFT 1010.0). Estimated success chance: 100%. Moved to [3, 8] (empty), spending 2."
+   },
+   {
+    "pos": [
+     4,
+     8
+    ],
+    "action": "DOWN",
+    "slipped": false,
+    "energy": 10,
+    "recharged": false,
+    "explanation": "MDP picked DOWN (lowest expected cost; UP 1008.0, RIGHT 12.0, DOWN 10.0, LEFT 12.0). Estimated success chance: 100%. Moved to [4, 8] (empty), spending 2."
+   },
+   {
+    "pos": [
+     5,
+     8
+    ],
+    "action": "DOWN",
+    "slipped": false,
+    "energy": 8,
+    "recharged": false,
+    "explanation": "MDP picked DOWN (lowest expected cost; UP 1006.0, RIGHT 10.0, DOWN 8.0, LEFT 1004.0). Estimated success chance: 100%. Moved to [5, 8] (empty), spending 2."
+   },
+   {
+    "pos": [
+     6,
+     8
+    ],
+    "action": "DOWN",
+    "slipped": false,
+    "energy": 6,
+    "recharged": false,
+    "explanation": "MDP picked DOWN (lowest expected cost; UP 1004.0, RIGHT 8.0, DOWN 6.0, LEFT 1008.0). Estimated success chance: 100%. Moved to [6, 8] (empty), spending 2."
+   },
+   {
+    "pos": [
+     7,
+     8
+    ],
+    "action": "DOWN",
+    "slipped": false,
+    "energy": 4,
+    "recharged": false,
+    "explanation": "MDP picked DOWN (lowest expected cost; UP 1002.0, RIGHT 6.0, DOWN 4.0, LEFT 1002.0). Estimated success chance: 100%. Moved to [7, 8] (empty), spending 2."
+   },
+   {
+    "pos": [
+     8,
+     8
+    ],
+    "action": "DOWN",
+    "slipped": false,
+    "energy": 2,
+    "recharged": false,
+    "explanation": "MDP picked DOWN (lowest expected cost; UP 1004.0, RIGHT 4.0, DOWN 2.0, LEFT 1002.0). Estimated success chance: 100%. Moved to [8, 8] (goal), spending 2."
+   }
+  ]
+ }
+}
