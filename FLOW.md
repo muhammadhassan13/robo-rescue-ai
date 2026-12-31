@@ -18,5 +18,10 @@ flowchart LR
 4. The hidden-floor agent uses percepts, model checking and Bayesian enumeration; it walks tile by tile with battery and slips.
 
 ## Course concept map
-Agents/PEAS: README. Search: search.py, engine.py. CSP: csp.py. Adversarial: adversarial.py.
-Logic and probability: logic_bayes.py. MDP: mdp.py. Beyond course: qlearning.py, genetic.py.
+Agents/PEAS: README
+Search: search.py, engine.py
+CSP: csp.py
+Adversarial: adversarial.py
+Logic and probability: logic_bayes.py
+MDP: mdp.py
+Beyond course: qlearning.py, genetic.py
