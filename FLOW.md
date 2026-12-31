@@ -19,9 +19,9 @@ flowchart LR
 
 ## Course concept map
 Agents/PEAS: README
-Search: search.py, engine.py
-CSP: csp.py
-Adversarial: adversarial.py
-Logic and probability: logic_bayes.py
-MDP: mdp.py
-Beyond course: qlearning.py, genetic.py
+<br>Search: search.py, engine.py
+<br>CSP: csp.py
+<br>Adversarial: adversarial.py
+<br>Logic and probability: logic_bayes.py
+<br>MDP: mdp.py
+<br>Beyond course: qlearning.py, genetic.py
