@@ -1,0 +1,13 @@
+{
+  "tiles": [
+    ["start", "ice", "ice", "empty", "empty", "empty", "empty"],
+    ["wall", "empty", "empty", "empty", "empty", "empty", "empty"],
+    ["empty", "drain", "drain", "empty", "empty", "empty", "wall"],
+    ["empty", "wall", "empty", "empty", "empty", "empty", "empty"],
+    ["ice", "empty", "empty", "mud", "empty", "wall", "empty"],
+    ["empty", "empty", "empty", "wall", "mud", "charger", "empty"],
+    ["empty", "empty", "empty", "empty", "empty", "empty", "goal"]
+  ],
+  "battery": 32,
+  "seed": 42
+}
