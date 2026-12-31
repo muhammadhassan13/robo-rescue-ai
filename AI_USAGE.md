@@ -7,11 +7,11 @@
 
 ## Representative prompts
 
-- "Find out all the loopholes and shortcomings of this code, then give improved code"
-- "We should add the most we can from the coursework"
-- "Write me the entire code for this problem now, file name and code, maintaining a clean directory"
-- "Fix all the flaws in the entire codebase"
-- "This repository follows a pre-defined directory structure. Changes are added strictly one file per commit, alternating turns between contributors (main branch), pulling the latest changes before each new commit to maintain a clean history"
+- "Find out all the loopholes and shortcomings of this code, then give improved code."
+- "We should add the most we can from the coursework."
+- "Write me the entire code for this problem now, file name and code, maintaining a clean directory."
+- "Fix all the flaws in the entire codebase."
+- "This repository follows a pre-defined directory structure. Changes are added strictly one file per commit, alternating turns between contributors (main branch), pulling the latest changes before each new commit to maintain a clean history."
 
 ## Problems found in the earlier prototype
 
