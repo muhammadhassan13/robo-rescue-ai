@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Robo Rescue: Escape the Grid</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 16px;
+        font-family: system-ui, sans-serif;
+        background: #faf9f6;
+        color: #2c2a27;
+      }
+      main {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+      }
+      section {
+        background: #fff;
+        border: 1px solid #e5dfd5;
+        border-radius: 10px;
+        padding: 12px;
+      }
+      button,
+      input,
+      select {
+        padding: 6px 9px;
+        margin: 2px;
+        border: 1px solid #d8d0c4;
+        border-radius: 6px;
+        background: #fff;
+        color: inherit;
+      }
+      input {
+        width: 56px;
+      }
+      .tool {
+        display: block;
+        width: 230px;
+        text-align: left;
+        cursor: grab;
+      }
+      .tool.on {
+        outline: 2px solid #5a8d9b;
+      }
+      .tool small {
+        display: block;
+        color: #6b655c;
+      }
+      #grid {
+        display: grid;
+        gap: 3px;
+        margin-top: 8px;
+        overflow: auto;
+      }
+      .board {
+        width: 520px;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      section {
+        max-width: 100%;
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      .cell {
+        aspect-ratio: 1;
+        min-width: 0;
+        border-radius: 6px;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .empty {
+        background: #f0ede7;
+      }
+      .wall {
+        background: #4a4640;
+        color: #fff;
+      }
+      .mud {
+        background: #c8b299;
+      }
+      .ice {
+        background: #ffe135;
+      }
+      .drain {
+        background: #9a8c98;
+      }
+      .charger {
+        background: #cfe5c8;
+      }
+      .start {
+        background: #d6e4f0;
+      }
+      .goal {
+        background: #2a6f97;
+        color: #fff;
+      }
+      .seen {
+        box-shadow: inset 0 0 0 3px #5a8d9b66;
+      }
+      .bot {
+        width: 84%;
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        background: #470a17;
+        color: #fff;
+        clip-path: polygon(
+          50% 0%,
+          61.4% 14.8%,
+          79.4% 9.5%,
+          79.9% 28.3%,
+          97.6% 34.5%,
+          87% 50%,
+          97.6% 65.5%,
+          79.9% 71.7%,
+          79.4% 90.5%,
+          61.4% 85.2%,
+          50% 100%,
+          38.6% 85.2%,
+          20.6% 90.5%,
+          20.1% 71.7%,
+          2.4% 65.5%,
+          13% 50%,
+          2.4% 34.5%,
+          20.1% 28.3%,
+          20.6% 9.5%,
+          38.6% 14.8%
+        );
+      }
+      .fail {
+        color: #c62828;
+      }
+      .heat {
+        display: block;
+        margin: 6px 2px;
+        white-space: nowrap;
+      }
+      #search {
+        width: 100%;
+        margin-top: 10px;
+        border-collapse: collapse;
+        text-align: center;
+      }
+      #search th,
+      #search td {
+        padding: 6px 18px;
+        text-align: center;
+      }
+      h1 {
+        margin: 0;
+      }
+      h3 {
+        margin: 4px 0 16px;
+        font-weight: 500;
+        color: #6b655c;
+      }
+      .info {
+        max-width: 320px;
+        font-size: 14px;
+      }
+      section:has(#tools) {
+        padding: 13px;
+      }
+      #tools {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      #tools .tool {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Robo Rescue: Escape the Grid</h1>
+    <h3>C5 Grid-World Rescue</h3>
+    <main>
+      <section><div id="tools"></div></section>
+      <section class="board">
+        <label
+          >Rows <input id="rows" type="number" min="5" max="12" value="7"
+        /></label>
+        <label
+          >Cols <input id="cols" type="number" min="5" max="12" value="7"
+        /></label>
+        <button id="reset">New map</button><br />
+        <label
+          >Battery (0 = auto)
+          <input id="battery" type="number" min="0" max="300" value="0"
+        /></label>
+        <label>Slip seed <input id="seed" type="number" value="42" /></label>
+        <button id="solve">Solve</button><br />
+        <button data-act="generate">Random map (CSP)</button
+        ><button data-act="evolve">Challenge me (GA)</button>
+        <button data-act="sabotage">Saboteur (minimax)</button>
+        <label class="heat"
+          ><input id="heatOn" type="checkbox" style="width: auto" /> Success
+          heatmap</label
+        >
+        <div id="grid"></div>
+        <p id="status" class="info"></p>
+      </section>
+      <section class="info">
+        <select id="agent">
+          <option value="mdp">MDP Value Iteration</option>
+          <option value="astar">Replanning A*</option>
+          <option value="policy">Policy iteration</option>
+          <option value="expectimax">Expectimax</option>
+          <option value="qlearn">Q-learning</option>
+          <option value="explore">Hidden floors (logic + Bayes)</option>
+        </select>
+        <p id="algo"></p>
+        <p id="step">Solve a map to begin.</p>
+        <button id="next">Next step / Skip</button
+        ><button id="auto">Auto play</button
+        ><button id="restart">Restart</button>
+        <p id="compare"></p>
+        <table id="search"></table>
+      </section>
+    </main>
+    <script>
+      const TOOLS = {
+        wall: ["Wall", "#", "Blocks movement."],
+        mud: ["Mud", "M", "Costs 5, 5% slip when leaving."],
+        ice: ["Banana Peel", "B", "Costs 3, 30% slip when leaving."],
+        drain: ["Drain", "D", "Costs 8, 10% slip when leaving."],
+        charger: ["Charger", "+", "Costs 2, refills battery. One per map."],
+        empty: ["Eraser", "", "Normal ground, costs 2."],
+        start: ["Start", "S", "Robot start."],
+        goal: ["Goal", "G", "Rescue target."],
+      };
+      const $ = (id) => document.getElementById(id);
+      let grid = [],
+        tool = "wall",
+        data = null,
+        step = 0,
+        timer = null,
+        busy = false,
+        version = 0;
+
+      async function api(path, tiles = grid) {
+        const res = await fetch(path, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            tiles,
+            battery: +$("battery").value,
+            seed: +$("seed").value,
+          }),
+        });
+        const out = await res.json();
+        if (!res.ok) throw new Error(out.error);
+        return out;
+      }
+      function stop() {
+        clearInterval(timer);
+        timer = null;
+      }
+      function clearRun() {
+        stop();
+        version++;
+        data = null;
+        step = 0;
+        $("compare").textContent = "";
+        $("search").innerHTML = "";
+      }
+
+      async function place(r, c, kind) {
+        if (busy || !TOOLS[kind]) return;
+        const old = grid[r][c];
+        if (old === kind || old === "start" || old === "goal") return;
+        busy = true;
+        const backup = grid.map((row) => [...row]);
+        if (["start", "goal", "charger"].includes(kind))
+          grid = grid.map((row) => row.map((k) => (k === kind ? "empty" : k)));
+        grid[r][c] = kind;
+        clearRun();
+        try {
+          const check = await api("/api/check");
+          if (!check.solvable && (await api("/api/check", backup)).solvable) {
+            grid = backup;
+            $("status").textContent = "Not allowed: " + check.message;
+          } else $("status").textContent = check.message;
+        } catch (e) {
+          grid = backup;
+          $("status").textContent = e.message;
+        }
+        busy = false;
+        draw();
+      }
+
+      function newMap() {
+        const clamp = (id) =>
+          ($(id).value = Math.max(
+            5,
+            Math.min(12, Math.round(+$(id).value) || 7),
+          ));
+        const rows = clamp("rows"),
+          cols = clamp("cols");
+        grid = Array.from({ length: rows }, () => Array(cols).fill("empty"));
+        grid[0][0] = "start";
+        grid[rows - 1][cols - 1] = "goal";
+        clearRun();
+        $("status").textContent = "";
+        draw();
+      }
+
+      function draw() {
+        const run = data && data.agents[$("agent").value];
+        const path = run ? run.steps.slice(0, step).map((s) => s.pos) : [];
+        let agent = path[path.length - 1];
+        const box = $("grid");
+        box.style.gridTemplateColumns = `repeat(${grid[0].length},minmax(0,40px))`;
+        box.replaceChildren();
+        grid.forEach((row, r) =>
+          row.forEach((kind, c) => {
+            const cell = document.createElement("div");
+            const here = agent
+              ? agent[0] === r && agent[1] === c
+              : kind === "start";
+            cell.className = `cell ${kind}${path.some((p) => p[0] === r && p[1] === c) ? " seen" : ""}${here ? " agent" : ""}`;
+            if (here) cell.innerHTML = '<span class="bot">A</span>';
+            else cell.textContent = TOOLS[kind][1];
+            if ($("heatOn").checked && data && kind !== "wall") {
+              cell.style.background = `hsl(${120 * data.heat[r][c]},60%,75%)`;
+              cell.style.color = "#2c2a27";
+            }
+            cell.onclick = () => place(r, c, tool);
+            cell.ondragover = (e) => e.preventDefault();
+            cell.ondrop = (e) => {
+              e.preventDefault();
+              place(r, c, e.dataTransfer.getData("text/plain"));
+            };
+            box.appendChild(cell);
+          }),
+        );
+        $("next").disabled = $("auto").disabled =
+          !run || step >= run.steps.length;
+        $("restart").disabled = !run;
+        $("algo").textContent = run ? run.algorithm : "";
+        if (!run) {
+          $("step").textContent = "Solve a map to begin.";
+          return;
+        }
+        const s = run.steps[step - 1];
+        $("step").textContent = s
+          ? `Step ${step}/${run.steps.length}, energy ${s.energy}. ${s.explanation}${step === run.steps.length ? " " + run.reason : ""}`
+          : `Ready: battery ${data.battery}. ${run.steps.length ? "" : run.reason}`;
+      }
+      function advance() {
+        const run = data && data.agents[$("agent").value];
+        if (!run || step >= run.steps.length) return stop();
+        step++;
+        draw();
+      }
+
+      for (const [key, [name, , desc]] of Object.entries(TOOLS)) {
+        const b = document.createElement("button");
+        b.className = "tool" + (key === tool ? " on" : "");
+        b.draggable = true;
+        b.innerHTML = `<b class="">${name}</b><small>${desc}</small>`;
+        const pick = () => {
+          tool = key;
+          document
+            .querySelectorAll(".tool")
+            .forEach((x) => x.classList.toggle("on", x === b));
+        };
+        b.onclick = pick;
+        b.ondragstart = (e) => {
+          pick();
+          e.dataTransfer.setData("text/plain", key);
+        };
+        $("tools").appendChild(b);
+      }
+      $("reset").onclick = newMap;
+      $("battery").oninput = $("seed").oninput = () => {
+        clearRun();
+        draw();
+      };
+      $("solve").onclick = async () => {
+        clearRun();
+        draw();
+        const mine = version;
+        $("status").textContent = "Solving...";
+        try {
+          const out = await api("/api/solve");
+          if (mine !== version) return; // map changed while solving
+          $("status").textContent = out.message;
+          if (out.solvable) {
+            data = out;
+            $("compare").innerHTML = Object.values(out.agents)
+              .map(
+                (x) =>
+                  `${x.name}: <b class="${x.solved ? "" : "fail"}">${x.solved ? "solved" : "failed"}</b>, ${x.energy_used} energy, ${x.steps.length} steps.`,
+              )
+              .join("<br>");
+            $("search").innerHTML =
+              "<tr><th>Search</th><th>Cost</th><th>Expanded</th></tr>" +
+              out.search
+                .map(
+                  (x) =>
+                    `<tr><td>${x.method}</td><td>${x.cost ?? "none"}</td><td>${x.expanded}</td></tr>`,
+                )
+                .join("");
+          }
+        } catch (e) {
+          $("status").textContent = "Error: " + e.message;
+        }
+        draw();
+      };
+      $("agent").onchange = () => {
+        stop();
+        step = 0;
+        draw();
+      };
+      $("next").onclick = () => {
+        stop();
+        advance();
+      };
+      $("auto").onclick = () => {
+        if (timer) stop();
+        else timer = setInterval(advance, 500);
+      };
+      $("restart").onclick = () => {
+        stop();
+        step = 0;
+        draw();
+      };
+      $("heatOn").onchange = draw;
+      document.querySelectorAll("[data-act]").forEach(
+        (b) =>
+          (b.onclick = async () => {
+            if (busy) return;
+            busy = true;
+            $("status").textContent = "Working...";
+            try {
+              const out = await api("/api/" + b.dataset.act);
+              clearRun();
+              grid = out.tiles;
+              $("battery").value = out.battery || 0;
+              $("status").textContent = out.note || "New map ready.";
+            } catch (e) {
+              $("status").textContent = e.message;
+            }
+            busy = false;
+            draw();
+          }),
+      );
+      newMap();
+    </script>
+  </body>
+</html>
